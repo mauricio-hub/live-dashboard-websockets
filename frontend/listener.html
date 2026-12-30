@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Front 2</title>
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="chat.js?v=6"></script>
+<script defer src="listener.js?v=6"></script>
+<header><nav>
+  <strong>Relay</strong>
+  <span id="status" role="status">Connecting</span>
+</nav></header>
+<main>
+  <div class="toolbar">
+    <small>FRONT 2 · WEBSOCKET CHAT</small>
+    <a href="./" target="_blank" rel="noopener">Open Front 1 ↗</a>
+  </div>
+  <h1>Live chat</h1>
+  <article class="chat">
+    <div class="toolbar"><h2>Chat</h2><small>FRONT 2</small></div>
+    <div id="chatMessages" role="log" aria-label="Chat"></div>
+    <form id="messageForm">
+      <input id="messageInput" aria-label="Mensaje" placeholder="Escribe un mensaje…" autocomplete="off" required>
+      <button id="sendMessage" type="submit" disabled>Enviar
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></svg>
+      </button>
+    </form>
+  </article>
+</main>
+</html>

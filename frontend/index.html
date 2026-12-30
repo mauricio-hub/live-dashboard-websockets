@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · WebSocket monitor</title>
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="chat.js?v=6"></script>
+<script defer src="app.js?v=6"></script>
+<header><nav>
+  <strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#beff63"/><path d="M5 16h5l3-8 5 16 3-8h6" fill="none" stroke="#101516" stroke-width="2.5" stroke-linejoin="round"/></svg>Relay</strong>
+  <span id="status" role="status">Connecting</span>
+</nav></header>
+<main>
+  <div class="toolbar">
+    <small>FRONT 1 · WEBSOCKET MONITOR</small>
+    <a href="listener.html" target="_blank" rel="noopener">Open Front 2 ↗</a>
+  </div>
+  <h1>Live dashboard</h1>
+  <code id="endpoint"></code>
+  <section>
+    <article><label>Server messages</label><b id="count">0</b></article>
+    <article><label>Last received</label><b id="last">—</b></article>
+    <article><label>Activity · last 60s</label><div id="chart" aria-hidden="true"></div></article>
+  </section>
+<div class="panels">
+  <article class="chat">
+    <div class="toolbar"><h2>Chat</h2><small>FRONT 1</small></div>
+    <div id="chatMessages" role="log" aria-label="Chat"></div>
+    <form id="messageForm">
+      <input id="messageInput" aria-label="Mensaje" placeholder="Escribe un mensaje…" autocomplete="off" required>
+      <button id="sendMessage" type="submit" disabled>Enviar
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></svg>
+      </button>
+    </form>
+  </article>
+  <article class="log">
+    <div class="toolbar"><h2>Server log</h2><button id="clearLog" disabled>Clear log</button></div>
+    <div id="empty">Waiting for a server message…</div>
+    <div id="stream" role="log" aria-label="Server messages"></div>
+  </article>
+</div>
+</main>
+</html>
